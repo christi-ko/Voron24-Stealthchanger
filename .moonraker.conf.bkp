@@ -21,6 +21,7 @@ trusted_clients =
 	192.168.0.0/16
 	FE80::/10
 	::1/128
+	100.64.0.0/10
 
 [octoprint_compat]
 
@@ -28,7 +29,7 @@ trusted_clients =
 
 [announcements]
 subscriptions = 
-	mainsail
+	octoeverywhere
 
 [timelapse]
 output_path = ~/timelapse/
@@ -95,4 +96,15 @@ type = git_repo
 path = ~/klipper-led_effect
 origin = https://github.com/julianschill/klipper-led_effect.git
 is_system_service = False
+
+[update_manager octoeverywhere]
+type = git_repo
+channel = beta
+path = /home/mainsail/octoeverywhere
+origin = https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+env = /home/mainsail/octoeverywhere-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+managed_services = 
+	octoeverywhere
 
